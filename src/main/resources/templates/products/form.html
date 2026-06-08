@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Create Product - Fruit Shop</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">🍎 Hệ Thống Quản Lý Bán Trái Cây</a>
+            <div class="collapse navbar-collapse justify-content-end">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="/">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/products">Sản phẩm</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/inventory">Kho hàng</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <!-- Title & Breadcrumb -->
+                <div th:if="${isNew}" class="mb-4">
+                    <h1>➕ Tạo Sản Phẩm Mới</h1>
+                    <small class="text-muted">Thêm sản phẩm trái cây mới vào kho</small>
+                </div>
+                <div th:if="!${isNew}" class="mb-4">
+                    <h1>✏️ Sửa Sản Phẩm</h1>
+                    <small class="text-muted">Cập nhật thông tin sản phẩm</small>
+                </div>
+
+                <!-- Form -->
+                <form th:action="${isNew} ? @{/products} : @{/products/{id}(id=${product.productId})}"
+                      method="post" class="needs-validation">
+
+                    <!-- Product ID (Read-only when editing) -->
+                    <div class="mb-3" th:if="!${isNew}">
+                        <label class="form-label">Mã Sản Phẩm</label>
+                        <input type="text" class="form-control" th:value="${product.productId}" readonly>
+                    </div>
+
+                    <!-- Product Name -->
+                    <div class="mb-3">
+                        <label class="form-label">Tên Sản Phẩm *</label>
+                        <input type="text" class="form-control" name="productName"
+                               th:value="${product.productName}" required>
+                    </div>
+
+                    <!-- Category -->
+                    <div class="mb-3">
+                        <label class="form-label">Danh Mục *</label>
+                        <input type="text" class="form-control" name="category"
+                               th:value="${product.category}" required>
+                    </div>
+
+                    <!-- SKU Code -->
+                    <div class="mb-3">
+                        <label class="form-label">Mã SKU *</label>
+                        <input type="text" class="form-control" name="skuCode"
+                               th:value="${product.skuCode}" required>
+                    </div>
+
+                    <!-- Barcode Code -->
+                    <div class="mb-3">
+                        <label class="form-label">Mã Vạch *</label>
+                        <input type="text" class="form-control" name="barcodeCode"
+                               th:value="${product.barcodeCode}" required>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="mb-3">
+                        <label class="form-label">Mô Tả</label>
+                        <textarea class="form-control" name="description" rows="3"
+                                  placeholder="Mô tả sản phẩm..." th:text="${product.description}"></textarea>
+                    </div>
+
+                    <!-- Image URL -->
+                    <div class="mb-3">
+                        <label class="form-label">URL Hình Ảnh</label>
+                        <input type="url" class="form-control" name="imageUrl"
+                               placeholder="https://example.com/image.jpg"
+                               th:value="${product.imageUrl}">
+                        <small class="text-muted">Cung cấp URL hình ảnh sản phẩm (tùy chọn)</small>
+                        <!-- Image Preview -->
+                        <div th:if="${product.imageUrl}" class="mt-2">
+                            <img th:src="${product.imageUrl}" alt="Xem trước hình ảnh sản phẩm"
+                                 style="max-width: 150px; max-height: 150px; border-radius: 6px; border: 1px solid #ddd; padding: 5px;">
+                        </div>
+                    </div>
+
+                    <!-- Prices -->
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label class="form-label">Giá Nhập *</label>
+                                <input type="number" step="0.01" class="form-control" name="importPrice"
+                                       th:value="${product.importPrice}" required>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label class="form-label">Giá Bán Lẻ *</label>
+                                <input type="number" step="0.01" class="form-control" name="retailPrice"
+                                       th:value="${product.retailPrice}" required>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label class="form-label">Giá Bán Sỉ *</label>
+                                <input type="number" step="0.01" class="form-control" name="wholesalePrice"
+                                       th:value="${product.wholesalePrice}" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="/products" class="btn btn-secondary">Hủy</a>
+                        <button type="submit" class="btn btn-primary"
+                                th:text="${isNew} ? 'Tạo Sản Phẩm' : 'Cập Nhật Sản Phẩm'"></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

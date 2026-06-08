@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - Fruit Shop</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+            margin-bottom: 3rem;
+            border-radius: 10px;
+        }
+
+        .hero-section h1 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .hero-section p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .feature-card {
+            background: white;
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .feature-card-icon {
+            font-size: 3rem;
+            padding: 2rem 0 1rem 0;
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .feature-card-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .feature-card-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #212529;
+        }
+
+        .feature-card-description {
+            font-size: 0.95rem;
+            color: #6c757d;
+            margin-bottom: 1.5rem;
+            flex: 1;
+        }
+
+        .feature-card-button {
+            align-self: center;
+            padding: 0.6rem 1.5rem;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        /* Feature card 1: Inventory & Products - Blue */
+        .feature-card-1 .feature-card-icon {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .feature-card-1 .feature-card-button {
+            background-color: #667eea;
+            color: white;
+        }
+
+        .feature-card-1 .feature-card-button:hover {
+            background-color: #5568d3;
+            color: white;
+        }
+
+        /* Feature card 2: Sales & Orders - Green */
+        .feature-card-2 .feature-card-icon {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+        }
+
+        .feature-card-2 .feature-card-button {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .feature-card-2 .feature-card-button:hover {
+            background-color: #218838;
+            color: white;
+        }
+
+        /* Feature card 3: Reports & Stats - Orange */
+        .feature-card-3 .feature-card-icon {
+            background: linear-gradient(135deg, #f39c12 0%, #e74c3c 100%);
+            color: white;
+        }
+
+        .feature-card-3 .feature-card-button {
+            background-color: #f39c12;
+            color: white;
+        }
+
+        .feature-card-3 .feature-card-button:hover {
+            background-color: #d68910;
+            color: white;
+        }
+
+        .stats-grid {
+            margin-top: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .stat-card h6 {
+            color: #6c757d;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card h3 {
+            color: #212529;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .alert-custom {
+            border-radius: 8px;
+            border: none;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">🍎 Fruit Shop System</a>
+            <div class="collapse navbar-collapse justify-content-end">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="/products">Sản phẩm</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/inventory">Kho hàng</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/cart">
+                            🛒 Giỏ hàng <span class="badge bg-primary" th:text="${cartCount} ?: 0"></span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <h1>🍎 Hệ Thống Quản Lý Bán Trái Cây</h1>
+            <p>Quản lý sản phẩm, kho hàng, bán hàng và thống kê tất cả từ một nơi</p>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="row stats-grid">
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <h6>📦 Tổng Sản Phẩm</h6>
+                    <h3 th:text="${productCount} ?: 0"></h3>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <h6>🛒 Mặt hàng Giỏ</h6>
+                    <h3 th:text="${cartCount} ?: 0"></h3>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <h6>💰 Tổng Giỏ</h6>
+                    <h3 th:text="${#numbers.formatDecimal(cartTotal, 1, 0)} + ' VND'"></h3>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <h6>⚠️ Cảnh Báo</h6>
+                    <h3 th:text="${lowStockAlerts.size()} ?: 0"></h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feature Cards -->
+        <div class="row">
+            <!-- Feature 1: Inventory & Product Management -->
+            <div class="col-md-4 mb-4">
+                <a href="/products" class="feature-card feature-card-1">
+                    <div class="feature-card-icon">📦</div>
+                    <div class="feature-card-body">
+                        <h3 class="feature-card-title">Quản lý Kho và Sản phẩm</h3>
+                        <p class="feature-card-description">Quản lý toàn bộ sản phẩm, kho hàng, nhập xuất, và kiểm kê hàng hóa</p>
+                        <button class="btn btn-sm feature-card-button">Truy cập →</button>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Feature 2: Sales & Order Management -->
+            <div class="col-md-4 mb-4">
+                <a href="/cart" class="feature-card feature-card-2">
+                    <div class="feature-card-icon">🛍️</div>
+                    <div class="feature-card-body">
+                        <h3 class="feature-card-title">Quản lý Bán hàng và Đơn hàng</h3>
+                        <p class="feature-card-description">Xem giỏ hàng, quản lý đơn hàng, xử lý thanh toán và checkout</p>
+                        <button class="btn btn-sm feature-card-button">Truy cập →</button>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Feature 3: Reports & Statistics -->
+            <div class="col-md-4 mb-4">
+                <a href="/inventory" class="feature-card feature-card-3">
+                    <div class="feature-card-icon">📊</div>
+                    <div class="feature-card-body">
+                        <h3 class="feature-card-title">Báo cáo và Thống kê</h3>
+                        <p class="feature-card-description">Xem báo cáo kho hàng, cảnh báo hàng dưới mức, và các thống kê quan trọng</p>
+                        <button class="btn btn-sm feature-card-button">Truy cập →</button>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- Low Stock Alert -->
+        <div class="row" th:if="${lowStockAlerts.size() > 0}">
+            <div class="col-12">
+                <div class="alert alert-warning alert-custom" role="alert">
+                    <h5 class="alert-heading">⚠️ Cảnh báo hàng dưới mức</h5>
+                    <p th:text="${lowStockAlerts.size()} + ' sản phẩm đang có số lượng thấp cần đặt hàng lại'"></p>
+                    <hr>
+                    <a href="/inventory" class="btn btn-warning btn-sm">Xem chi tiết Kho hàng</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center mt-5 py-4 border-top">
+        <p class="text-muted">© 2026 Fruit Shop System - Hệ Thống Quản Lý Bán Trái Cây</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
